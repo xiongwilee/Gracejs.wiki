@@ -1,1 +1,1 @@
-Welcome to the koa-grace wiki!
+**【sorry , there only Chinese documentation [here](https://github.com/xiongwilee/koa-grace/wiki/koa-grace)】**
