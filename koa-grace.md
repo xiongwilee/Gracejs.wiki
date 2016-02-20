@@ -1,3 +1,56 @@
+<div class="toc">
+<ul>
+<li><a href="#1-简介">1. 简介</a><ul>
+<li><a href="#11-特征">1.1 特征</a></li>
+<li><a href="#12-目录结构">1.2 目录结构</a></li>
+</ul>
+</li>
+<li><a href="#2-快速开始">2. 快速开始</a><ul>
+<li><ul>
+<li><a href="#21-安装">2.1 安装</a></li>
+<li><a href="#22-配置">2.2 配置</a></li>
+<li><a href="#23-运行">2.3 运行</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#3-详细使用文档">3. 详细使用文档</a><ul>
+<li><a href="#31-多站点配置-vhost">3.1 多站点配置 - Vhost</a></li>
+<li><a href="#32-路由及控制器-routercontroller">3.2 路由及控制器 - Router&amp;Controller</a><ul>
+<li><a href="#321-文件路径即路由">3.2.1 文件路径即路由</a></li>
+<li><a href="#322-路由文件详细说明">3.2.2 路由文件详细说明</a></li>
+<li><a href="#323-控制器">3.2.3 控制器</a></li>
+</ul>
+</li>
+<li><a href="#33-数据库-database">3.3 数据库 - Database</a><ul>
+<li><a href="#331-连接数据库">3.3.1 连接数据库</a></li>
+<li><a href="#332-mongoose的schema配置">3.3.2 mongoose的schema配置</a></li>
+<li><a href="#333-在控制器中调用数据库">3.3.3 在控制器中调用数据库</a><ul>
+<li><a href="#1-thismongoname">1） this.mongo(name)</a></li>
+<li><a href="#2thismongomapoption">2）this.mongoMap(option)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#34-代理-proxy">3.4 代理 - Proxy</a><ul>
+<li><a href="#341-数据代理">3.4.1 数据代理</a></li>
+<li><a href="#342-文件代理">3.4.2 文件代理</a></li>
+<li><a href="#343-文件上传">3.4.3 文件上传</a></li>
+</ul>
+</li>
+<li><a href="#35-模板引擎-template-engine">3.5 模板引擎- Template engine</a></li>
+<li><a href="#36-静态文件服务-static-server">3.6 静态文件服务 - Static server</a></li>
+<li><a href="#37-启动服务及调试-process-debug">3.7 启动服务及调试 - Process &amp; DEBUG</a><ul>
+<li><a href="#371-开发环境">3.7.1 开发环境</a></li>
+<li><a href="#372-生产环境">3.7.2 生产环境</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#5-贡献">5. 贡献</a></li>
+</ul>
+</div>
+
 # 1. 简介
 
 koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs多站点MVC框架。
