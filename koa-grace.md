@@ -47,7 +47,7 @@
 </li>
 </ul>
 </li>
-<li><a href="#5-贡献">5. 贡献</a></li>
+<li><a href="#4-贡献">4. 贡献</a></li>
 </ul>
 </div>
 
@@ -520,7 +520,7 @@ koa-grace引入[koa-mount](https://github.com/koajs/mount)  及  [koa-static](ht
 
 更多使用方法，请参看 [pm2](https://github.com/Unitech/pm2)。
 
-# 5. 贡献
+# 4. 贡献
 
 * 提ISSUE： https://github.com/xiongwilee/koa-grace/issues 
 * 欢迎提PR
