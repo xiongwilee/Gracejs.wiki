@@ -363,8 +363,11 @@ exports.list = function* (){
 **参数说明**
 
 `@param [array] option` 
+
 `@param [Object] option[].model`  mongoose Entity对象，通过this.mongo(model)获取
+
 `@param [function] option[].fun`  mongoose Entity对象方法
+
 `@param [array] option[].arg`  mongoose Entity对象方法参数
 
 **返回**
