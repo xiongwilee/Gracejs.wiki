@@ -69,22 +69,22 @@ koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs多�
 ## 1.2 目录结构
 
 ```javascript
-├── app						// 站点总目录
-│   ├── blog 					// 站点：blog目录
-│   │   ├── controller 				// 站点：blog的路由（控制器）目录
-│   │   ├── model 					// 站点：blog的模型目录，包括公共控制器、mongo等
-│   │   ├── static 					// 站点：blog的静态文件目录
-│   │   └── views 					// 站点：blog的html模板目录
-│   ├── reactjs-boilerplate 	// 站点：reactjs-boilerplate目录
-│   └── shop 					// 站点：shop目录
-├── bin						// server启动器目录
-│   ├── koa-grace 				// TODO:命令行工具
-│   └── server.js  				// server启动器
-├── config 					// 配置文件目录
-│   └── main.js					// 主配置文件
+├── app           // 站点总目录
+│   ├── blog          // 站点：blog目录
+│   │   ├── controller        // 站点：blog的路由（控制器）目录
+│   │   ├── model           // 站点：blog的模型目录，包括公共控制器、mongo等
+│   │   ├── static          // 站点：blog的静态文件目录
+│   │   └── views           // 站点：blog的html模板目录
+│   ├── reactjs-boilerplate   // 站点：reactjs-boilerplate目录
+│   └── shop          // 站点：shop目录
+├── bin           // server启动器目录
+│   ├── koa-grace         // TODO:命令行工具
+│   └── server.js         // server启动器
+├── config          // 配置文件目录
+│   └── main.js         // 主配置文件
 ├── package.json
-└── src						// 核心文件
-    └── app.js					// 主文件
+└── src           // 核心文件
+    └── app.js          // 主文件
 ```
 
 # 2. 快速开始
@@ -95,29 +95,29 @@ koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs多�
  
 ### 2.1 安装 
 
-	$ git clone https://github.com/xiongwilee/koa-grace.git 
-	$ cd koa-grace && npm install
+  $ git clone https://github.com/xiongwilee/koa-grace.git 
+  $ cd koa-grace && npm install
 
 ### 2.2 配置 
 
 在koa-grace目录下，打开配置文件:
 
-	$ vi config/main.js
+  $ vi config/main.js
 
 修改配置项：`config.mongo.blog` 为您的本地mongoDB的路径:
 
-	// mongo configuration
-	mongo: {
-	  'blog': 'mongodb://localhost:27017/blog'
-	}
+  // mongo configuration
+  mongo: {
+    'blog': 'mongodb://localhost:27017/blog'
+  }
 
 **更多关于配置项的文档可以看下面的使用文档。
 
 ### 2.3 运行
 
-在koa-grace目录下执行，可能需要root权限：	
+在koa-grace目录下执行，可能需要root权限： 
 
-	$ npm run dev
+  $ npm run dev
 
 然后访问  [http://127.0.0.1:3000](http://127.0.0.1:3000/home)  ，就可以看到koa-grace其中的一个案例站点了！
 
@@ -125,11 +125,11 @@ koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs多�
 
 # 3. 详细使用文档
 
-虽说koa-grace是一个完整的MVC框架 ， 但其本质是基于一种多站点解决方案的koa中间件的集合。其核心中间件包括但不仅限于： [koa-router](https://github.com/alexmingoia/koa-router) , [koa-views](https://github.com/queckezz/koa-views) , [koa-mount](https://github.com/koajs/mount) , [koa-static](https://github.com/koajs/static/) , [koa-grace-vhost](https://github.com/xiongwilee/koa-grace-vhost) , [koa-grace-router](https://github.com/xiongwilee/koa-grace-router) , [koa-grace-proxy](https://github.com/xiongwilee/koa-grace-proxy) , [koa-grace-model](https://github.com/xiongwilee/koa-grace-model) , [koa-grace-mongo](https://github.com/xiongwilee/koa-grace-mongo) , ...
+虽说koa-grace是一个完整的MVC框架 ， 但其本质是基于一种多站点解决方案的koa中间件的集合。其核心中间件包括但不仅限于： [koa-router](https://github.com/alexmingoia/koa-router) , [koa-views](https://github.com/queckezz/koa-views) , [koa-mount](https://github.com/koajs/mount) , [koa-static](https://github.com/koajs/static/) , [koa-grace-vhost](https://github.com/koa-grace/koa-grace-vhost) , [koa-grace-router](https://github.com/koa-grace/koa-grace-router) , [koa-grace-proxy](https://github.com/koa-grace/koa-grace-proxy) , [koa-grace-model](https://github.com/koa-grace/koa-grace-model) , [koa-grace-mongo](https://github.com/koa-grace/koa-grace-mongo) , ...
 
 ## 3.1 多站点配置 - Vhost
 
-koa-grace是基于 [koa-grace-vhost](https://github.com/xiongwilee/koa-grace-vhost) 进行vhost管理，基本原理是：
+koa-grace是基于 [koa-grace-vhost](https://github.com/koa-grace/koa-grace-vhost) 进行vhost管理，基本原理是：
 
 > 一个域名对应一个应用，一个应用对应一个目录
 
@@ -153,7 +153,7 @@ vhost: {
 
 很好，如果你配置好了一个vhost为`'127.0.0.1':'blog'` , koa-grace就会自动生成一个vhost到`app/blog`目录了！接下来，进入`app/blog/controller`目录进行路由配置。
 
-koa-grace基于 [koa-grace-router](https://github.com/xiongwilee/koa-grace-router) 进行路由管理的，koa-grace-router又是依赖于：[koa-router](https://github.com/alexmingoia/koa-router) 。
+koa-grace基于 [koa-grace-router](https://github.com/koa-grace/koa-grace-router) 进行路由管理的，koa-grace-router又是依赖于：[koa-router](https://github.com/alexmingoia/koa-router) 。
 
 ### 3.2.1 文件路径即路由
 
@@ -229,7 +229,7 @@ exports.list.__regular__ = null;
 
 ```javascript
 exports.koagrace = funtion* (){
-	this.body = 'hello koa-grace！';
+  this.body = 'hello koa-grace！';
 }
 ```
 
@@ -251,7 +251,7 @@ context属性 | 类型 | 说明
 
 ## 3.3 数据库 - Database
 
-koa-grace引入基于[mongoose](mongoosejs.com)的[koa-grace-mongo](https://github.com/xiongwilee/koa-grace-mongo) ，可以非常便捷地使用mongoDB。
+koa-grace引入基于[mongoose](mongoosejs.com)的[koa-grace-mongo](https://github.com/koa-grace/koa-grace-mongo) ，可以非常便捷地使用mongoDB。
 
 ### 3.3.1 连接数据库
 
@@ -351,8 +351,8 @@ module.exports.methods = methods;
 ```javascript
 // http://127.0.0.1/dashboard/post/list
 exports.list = function* (){
-	let cates = yield this.mongo('Category').list();
-	this.body = cates;
+  let cates = yield this.mongo('Category').list();
+  this.body = cates;
 }
 ```
 
@@ -394,7 +394,7 @@ exports.list = function* (){
 
 ## 3.4 代理 - Proxy
 
-除了在控制器中直接进行数据库操作，Web应用还有可能由其他服务进行后端部署。针对这种场景，koa-grace引入了基于 [Request](https://github.com/request/request) 的 [koa-grace-proxy](https://github.com/xiongwilee/koa-grace-proxy)。
+除了在控制器中直接进行数据库操作，Web应用还有可能由其他服务进行后端部署。针对这种场景，koa-grace引入了基于 [Request](https://github.com/request/request) 的 [koa-grace-proxy](https://github.com/koa-grace/koa-grace-proxy)。
 
 ### 3.4.1 数据代理
 
@@ -402,18 +402,18 @@ exports.list = function* (){
 
 ```javascript
 exports.list = function* (){
-	yield this.proxy({
-		userInfo:'github:post:user/login/oauth/access_token?client_id=****',
-		otherInfo:'github:other/info?test=test',
-	});
-	
-	console.log(this.backData);
-	/**
-	 *	{
-	 *		userInfo : {...},
-	 *		otherInfo : {...}
-	 *	}
-	 */
+  yield this.proxy({
+    userInfo:'github:post:user/login/oauth/access_token?client_id=****',
+    otherInfo:'github:other/info?test=test',
+  });
+  
+  console.log(this.backData);
+  /**
+   *  {
+   *    userInfo : {...},
+   *    otherInfo : {...}
+   *  }
+   */
 }
 ```
 
@@ -421,18 +421,18 @@ exports.list = function* (){
 
 ```javascript
 exports.list = function* (){
-	yield this.proxy({
-		userInfo:'github:post:user/login/oauth/access_token?client_id=****',
-		otherInfo:'github:other/info?test=test',
-	});
-	
-	console.log(this.backData);
-	/**
-	 *	{
-	 *		userInfo : {...},
-	 *		otherInfo : {...}
-	 *	}
-	 */
+  yield this.proxy({
+    userInfo:'github:post:user/login/oauth/access_token?client_id=****',
+    otherInfo:'github:other/info?test=test',
+  });
+  
+  console.log(this.backData);
+  /**
+   *  {
+   *    userInfo : {...},
+   *    otherInfo : {...}
+   *  }
+   */
 }
 ```
 另外，`github:post:user/login/oauth/access_token?client_id=****`说明如下：
@@ -447,7 +447,7 @@ exports.list = function* (){
 
 ```javascript
 exports.avatar = function* (){
-	let imgUrl = query.img;
+  let imgUrl = query.img;
     yield this.download(imgUrl);
 }
 ```
@@ -502,24 +502,24 @@ koa-grace引入[koa-mount](https://github.com/koajs/mount)  及  [koa-static](ht
 
 在开发环境可以使用npm命令完成。
 
-1) 普通启动：	
+1) 普通启动：  
 
-	$ npm run start
+  $ npm run start
 
 2) watch启动：
 
-	$ npm run dev
-	# 在80端口启动
-	$ npm PORT=80 run dev
-	# DEBUG模式启动，默认为DEBUG=koa-grace*
-	$ npm DEBUG=* run dev 
+  $ npm run dev
+  # 在80端口启动
+  $ npm PORT=80 run dev
+  # DEBUG模式启动，默认为DEBUG=koa-grace*
+  $ npm DEBUG=* run dev 
 
 ### 3.7.2 生产环境
 
 在生产环境推荐使用 [pm2](https://github.com/Unitech/pm2) 进行进程管理：
 
-	$ npm install pm2 -g
-	$ pm2 start node ./bin/server.js
+  $ npm install pm2 -g
+  $ pm2 start node ./bin/server.js
 
 更多使用方法，请参看 [pm2](https://github.com/Unitech/pm2)。
 
