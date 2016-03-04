@@ -95,21 +95,28 @@ koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs多�
  
 ### 2.1 安装 
 
-  $ git clone https://github.com/xiongwilee/koa-grace.git 
+```
+  $ npm install koa-grace-cli -g 
+  $ koa-grace -i
   $ cd koa-grace && npm install
+```
 
 ### 2.2 配置 
 
 在koa-grace目录下，打开配置文件:
 
+```
   $ vi config/main.js
+```
 
 修改配置项：`config.mongo.blog` 为您的本地mongoDB的路径:
 
+```
   // mongo configuration
   mongo: {
     'blog': 'mongodb://localhost:27017/blog'
   }
+```
 
 **更多关于配置项的文档可以看下面的使用文档。
 
@@ -117,7 +124,9 @@ koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs多�
 
 在koa-grace目录下执行，可能需要root权限： 
 
+```
   $ npm run dev
+```
 
 然后访问  [http://127.0.0.1:3000](http://127.0.0.1:3000/home)  ，就可以看到koa-grace其中的一个案例站点了！
 
