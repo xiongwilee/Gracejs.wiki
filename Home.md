@@ -1,4 +1,4 @@
-> **FYI: there only Chinese documentation **
+> **FYI: there just only Chinese documentation, you can jion us and translate it!**
 
 # 简介
 
