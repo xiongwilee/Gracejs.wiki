@@ -1,4 +1,4 @@
-FYI：**there only Chinese documentation [详细使用文档](https://github.com/xiongwilee/koa-grace/wiki/koa-grace)**
+> **FYI: there only Chinese documentation **
 
 # 简介
 
@@ -27,3 +27,5 @@ koa是一个典型的基于上下文（context）的Web server框架，如下图
 上述RESTful实现可以用下图呈现，这也是目前线上业务部署架构：
 
 ![restful.png](https://raw.githubusercontent.com/xiongwilee/demo/master/photo/1_restful.png)
+
+* [查看详细使用文档](https://github.com/xiongwilee/koa-grace/wiki/koa-grace)
