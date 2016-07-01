@@ -1,4 +1,3 @@
-<div class="toc">
 <ul>
 <li><a href="#1-简介">1. 简介</a><ul>
 <li><a href="#11-特征">1.1 特征</a></li>
@@ -19,7 +18,8 @@
 <li><a href="#32-路由及控制器-routercontroller">3.2 路由及控制器 - Router&amp;Controller</a><ul>
 <li><a href="#321-文件路径即路由">3.2.1 文件路径即路由</a></li>
 <li><a href="#322-路由文件详细说明">3.2.2 路由文件详细说明</a></li>
-<li><a href="#323-控制器">3.2.3 控制器</a></li>
+<li><a href="#323-控制器">3.2.3  控制器</a></li>
+<li><a href="#324-控制器中异步函数的写法">3.2.4 控制器中异步函数的写法</a></li>
 </ul>
 </li>
 <li><a href="#33-数据库-database">3.3 数据库 - Database</a><ul>
@@ -35,21 +35,25 @@
 <li><a href="#34-代理-proxy">3.4 代理 - Proxy</a><ul>
 <li><a href="#341-数据代理">3.4.1 数据代理</a></li>
 <li><a href="#342-文件代理">3.4.2 文件代理</a></li>
-<li><a href="#343-文件上传">3.4.3 文件上传</a></li>
 </ul>
 </li>
-<li><a href="#35-模板引擎-template-engine">3.5 模板引擎- Template engine</a></li>
-<li><a href="#36-静态文件服务-static-server">3.6 静态文件服务 - Static server</a></li>
-<li><a href="#37-启动服务及调试-process-debug">3.7 启动服务及调试 - Process &amp; DEBUG</a><ul>
-<li><a href="#371-开发环境">3.7.1 开发环境</a></li>
-<li><a href="#372-生产环境">3.7.2 生产环境</a></li>
+<li><a href="#35-文件上传下载-xload">3.5 文件上传下载 - Xload</a><ul>
+<li><a href="#351-文件上传">3.5.1 文件上传</a></li>
+<li><a href="#352-文件下载">3.5.2 文件下载</a></li>
+</ul>
+</li>
+<li><a href="#36-模板引擎-template-engine">3.6 模板引擎- Template engine</a></li>
+<li><a href="#37-静态文件服务-static-server">3.7 静态文件服务 - Static server</a></li>
+<li><a href="#38-mock数据-mock">3.8 Mock数据 - Mock</a></li>
+<li><a href="#39-启动服务及调试-process-debug">3.9 启动服务及调试 - Process &amp; DEBUG</a><ul>
+<li><a href="#391-开发环境">3.9.1 开发环境</a></li>
+<li><a href="#392-生产环境">3.9.2 生产环境</a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a href="#4-贡献">4. 贡献</a></li>
 </ul>
-</div>
 
 # 1. 简介
 
@@ -95,28 +99,21 @@ koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs多�
  
 ### 2.1 安装 
 
-```
-  $ npm install koa-grace-cli -g 
-  $ koa-grace -i
+  $ git clone https://github.com/xiongwilee/koa-grace.git 
   $ cd koa-grace && npm install
-```
 
 ### 2.2 配置 
 
 在koa-grace目录下，打开配置文件:
 
-```
   $ vi config/main.js
-```
 
 修改配置项：`config.mongo.blog` 为您的本地mongoDB的路径:
 
-```
   // mongo configuration
   mongo: {
     'blog': 'mongodb://localhost:27017/blog'
   }
-```
 
 **更多关于配置项的文档可以看下面的使用文档。
 
@@ -124,9 +121,7 @@ koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs多�
 
 在koa-grace目录下执行，可能需要root权限： 
 
-```
   $ npm run dev
-```
 
 然后访问  [http://127.0.0.1:3000](http://127.0.0.1:3000/home)  ，就可以看到koa-grace其中的一个案例站点了！
 
@@ -137,12 +132,11 @@ koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs多�
 虽说koa-grace是一个完整的MVC框架 ， 但其本质是基于一种多站点解决方案的koa中间件的集合。其核心中间件包括但不仅限于： [koa-router](https://github.com/alexmingoia/koa-router) , [koa-views](https://github.com/queckezz/koa-views) , [koa-mount](https://github.com/koajs/mount) , [koa-static](https://github.com/koajs/static/) , [koa-grace-vhost](https://github.com/koa-grace/koa-grace-vhost) , [koa-grace-router](https://github.com/koa-grace/koa-grace-router) , [koa-grace-proxy](https://github.com/koa-grace/koa-grace-proxy) , [koa-grace-model](https://github.com/koa-grace/koa-grace-model) , [koa-grace-mongo](https://github.com/koa-grace/koa-grace-mongo) , ...
 
 ## 3.1 多站点配置 - Vhost
-
 koa-grace是基于 [koa-grace-vhost](https://github.com/koa-grace/koa-grace-vhost) 进行vhost管理，基本原理是：
 
 > 一个域名对应一个应用，一个应用对应一个目录
 
-如此一来，配置多站点就很简单了，在配置文件`config/main.js`中：
+如此一来，配置多站点就很简单了，在配置文件`config/main.*.js`中：
 
 ```javascript
 // vhost配置
@@ -154,13 +148,13 @@ vhost: {
 }
 ```
 
-其中，vhost配置中`127.0.0.1`是URI的`hostname`, `blog`是站点总目录app下的一个目录`app/blog`。如果当前请求URI为：http://127.0.0.1/home 则koa-grace会自动访问`app/blog`目录里的路由、模型、静态文件。
+其中，vhost配置中`127.0.0.1`是URI的`hostname`, `blog`是站点总目录app下的一个目录`app/blog`。如果当前请求URI为：http://127.0.0.1:${任意端口}/home 则koa-grace会自动访问`app/blog`目录里的路由、模型、静态文件。
 
 需要说明的是，**多站点配置仅以URI的hostname为主键** ；也就是说，访问带端口号的http://127.0.0.1:3000/home 也会定位到app/blog目录。
 
 ## 3.2 路由及控制器 - Router&Controller
 
-很好，如果你配置好了一个vhost为`'127.0.0.1':'blog'` , koa-grace就会自动生成一个vhost到`app/blog`目录了！接下来，进入`app/blog/controller`目录进行路由配置。
+如果你配置好了一个vhost为`'127.0.0.1':'blog'` , koa-grace就会自动生成一个vhost到`app/blog`目录了！接下来，进入`app/blog/controller`目录进行路由配置。
 
 koa-grace基于 [koa-grace-router](https://github.com/koa-grace/koa-grace-router) 进行路由管理的，koa-grace-router又是依赖于：[koa-router](https://github.com/alexmingoia/koa-router) 。
 
@@ -230,7 +224,7 @@ exports.list.__regular__ = null;
 
 当然，如果一个路由文件中的控制器方法都是post方法，您可以在控制器文件最底部加入：`module.exports.__method__ = 'post'`即可。`__regular__`的配置同理。
 
-### 3.2.3 控制器
+### 3.2.3  控制器
 
 刚刚我们看到了post.js中的exports.list方法，事实上它就是一个控制器（controller）了。
 
@@ -248,23 +242,67 @@ context属性 | 类型 | 说明
 ---------- | ---- | ------------------
 `this.query` | `object` | get参数
 `this.request.body` | `object` | post参数，由于koa-grace默认引入了[koa-bodypaser](https://github.com/koajs/body-parser)，您可以直接在this.request.body中获取到post参数
-`this.bindDefault` | `function` | 公共控制器，相当于`require('app/blog/model/defaultCtrl.js')`
-`this.render` | `function` | 模板引擎渲染方法，请参看：3.5 模板引擎- Template engine
-`this.mongo` | `function` | 数据库操作方法，请参看：3.3 数据库 - Database
-`this.mongoMap` | `function` | 并行数据库多操作方法，请参看：3.3 数据库 - Database
-`this.proxy` | `function` | RESTful数据请求方法，请参看：3.4.1 数据代理
-`this.download` | `function` | 文件请求代理方法，请参看：3.4.2 请求代理
-`this.upload` | `function` | 文件上传方法，请参看： 3.4.3 文件上传
+`this.bindDefault` | `function` | 公共控制器，相当于`require('app/blog/controller/defaultCtrl.js')`
+`this.cookies.set` | `function` | 设置cookie，参考：[cookies](https://github.com/pillarjs/cookies#cookiesset-name--value---options--)
+`this.cookies.get` | `function` | 获取cookie，参考：[cookies](https://github.com/pillarjs/cookies#cookiesget-name--options--)
+`this.render` | `function` | 模板引擎渲染方法，请参看： 模板引擎- Template engine
+`this.mongo` | `function` | 数据库操作方法，请参看： 数据库 - Database
+`this.mongoMap` | `function` | 并行数据库多操作方法，请参看： 数据库 - Database
+`this.proxy` | `function` | RESTful数据请求方法，请参看：数据代理
+`this.fetch` | `function` | 从服务器导出文件方法，请参看： 请求代理
+`this.upload` | `function` | 文件上传方法，请参看： 文件上传下载
+`this.download` | `function` | 文件下载方法，请参看： 文件上传下载
 
 更多context文档请参看[koa官网](http://koajs.com)，或[http://koajs.in/doc/](http://koajs.in/doc/)
 
+### 3.2.4 控制器中异步函数的写法
+
+**方法一、使用`Promise`：**
+
+```
+exports.main = function*() {
+  let log = yield (function(test) {
+    return new Promise(function(resolve, reject) {
+      setTimeout(function() {
+        resolve(test);
+      }, 3000)
+    });
+  })('测试测试')
+
+  console.log(log);
+
+  yield this.render('module/main');
+}
+```
+
+**方法二、使用`thunkify`(需要npm install thunkify 引入`thunkify`包)：**
+```
+'use strict';
+
+const thunkify = require('thunkify');
+
+exports.index = function*() {
+  let log = yield thunkify(function(test, callback) {
+    setTimeout(function() {
+      callback(null, test);
+    }, 3000)
+  })('测试');
+
+  console.log(log);
+
+  yield this.render('module/app');
+}
+```
+
 ## 3.3 数据库 - Database
+
+> 注意：koa-grace只是一个前后端分离框架，并不具备强力的数据存储、SESSION管理能职能，该数据库功能仅限于搭建小平台使用
 
 koa-grace引入基于[mongoose](mongoosejs.com)的[koa-grace-mongo](https://github.com/koa-grace/koa-grace-mongo) ，可以非常便捷地使用mongoDB。
 
 ### 3.3.1 连接数据库
 
-在配置文件`config/main.js`中进行配置：
+在配置文件`config/main.*.js`中进行配置：
 
 ```javascript
   // mongo配置
@@ -400,12 +438,15 @@ exports.list = function* (){
   let posts = mongoResult[0];// 获取第一个查询PostModel.page的结果
   let page = mongoResult[1]; // 获取第二个查询PostModel.count的结果，两者并发执行
 ```
-
 ## 3.4 代理 - Proxy
 
 除了在控制器中直接进行数据库操作，Web应用还有可能由其他服务进行后端部署。针对这种场景，koa-grace引入了基于 [Request](https://github.com/request/request) 的 [koa-grace-proxy](https://github.com/koa-grace/koa-grace-proxy)。
 
 ### 3.4.1 数据代理
+
+```
+this.proxy(object|string,[destObj])
+```
 
 在koa-grace的控制器中使用`this.proxy`方法进行数据代理非常简单：
 
@@ -452,26 +493,90 @@ exports.list = function* (){
 
 ### 3.4.2 文件代理
 
-文件请求代理也很简单，比如如果需要从github代理一个图片请求返回到浏览器中，参考：http://mlsfe.biz/user/avatar?img=https://avatars.githubusercontent.com/u/1962352?v=3
+```
+this.fetch(string)
+```
+
+文件请求代理也很简单，比如如果需要从github代理一个图片请求返回到浏览器中，参考：http://mlsfe.biz/user/avatar?img=https://avatars.githubusercontent.com/u/1962352?v=3 ， 或者要使用导出文件的功能：
 
 ```javascript
 exports.avatar = function* (){
   let imgUrl = query.img;
-    yield this.download(imgUrl);
+    yield this.fetch(imgUrl);
 }
 ```
 
-### 3.4.3 文件上传
+## 3.5 文件上传下载 - Xload
 
-TODO: 文件上传并代理到其他服务或者存储到本地
+> 注意：同数据库功能，koa-grace只是前后端分离框架，不具备任何数据库、SESSION功能；文件上传下载建议由后端服务来完成
 
-## 3.5 模板引擎- Template engine
+### 3.5.1 文件上传
+
+方法：
+
+```
+this.upload([opt])
+```
+
+示例：
+```
+exports.aj_upload = function*() {
+  yield this.bindDefault();
+
+  let files = yield this.upload();
+  let res = {};
+
+  if (!files || files.length < 1) {
+    res.code = 1;
+    res.message = '上传文件失败！';
+    return this.body = res; 
+  }
+
+  res.code = 0;
+  res.message = '';
+  res.data = {
+    files: files
+  }
+
+  return this.body = res;
+}
+exports.aj_upload.__method__ = 'post';
+```
+
+### 3.5.2 文件下载
+
+方法：
+
+```
+this.download(filename, [opt])
+```
+
+示例：
+```
+exports.download = function*() {
+  yield this.bindDefault();
+
+  let file = this.query.file;
+
+  yield this.download(file);
+}
+```
+
+## 3.6 模板引擎- Template engine
 
 koa-grace引入[koa-views](https://github.com/queckezz/koa-views)  ， 进行模板引擎管理。默认的模板引擎为[swig](paularmstrong.github.io/swig/)， 您可以在`config/main.js`中配置`template`属性您想要模板引擎：
 
 ```javascript
   // 模板引擎配置
   template: 'swig'
+```
+你还可以根据不同的模块配置不同的模板引擎：
+```javascript
+  // 模板引擎配置
+  template: {
+		wallet:'etc'
+		// 其他模块默认使用 swig
+	}
 ```
 
 目前支持的模板引擎列表在这里：[consolidate.js#supported-template-engines](https://github.com/tj/consolidate.js#supported-template-engines)
@@ -492,22 +597,75 @@ exports.home = function* () {
 
 模板文件在`app/blog/views`目录中。
 
-## 3.6 静态文件服务 - Static server
+## 3.7 静态文件服务 - Static server
 
-koa-grace引入[koa-mount](https://github.com/koajs/mount)  及  [koa-static](https://github.com/koajs/static/)，将静态文件代理到`/static`：
+> 建议： 在生产环境中使用nginx作为静态文件服务
 
-```javascript
-  // 配置静态文件路由
-  vapp.use(mount('/static',
-    koastatic(appPath + '/static')
-  ));
+koa-grace引入[koa-grace-static](https://github.com/koa-grace/koa-grace-static/)，将静态文件代理到`/static`：
+
+```
+// 配置静态文件路由
+app.use(_static(['/static/**/*', '/*/static/**/*'], {
+  dir: config_path_project,
+  maxage: config_site.env == 'production' && 60 * 60 * 1000
+}));
 ```
 
-以案例中`blog`的静态文件为例，静态文件在blog项目下的路径为：`app/blog/static/image/bg.jpg`，则访问路径为http://127.0.0.1/static/image/bg.jpg。
+以案例中`blog`的静态文件为例，静态文件在blog项目下的路径为：`app/blog/static/image/bg.jpg`，则访问路径为http://127.0.0.1/blog/static/image/bg.jpg 或者 http://127.0.0.1/static/blog/image/bg.jpg
 
-## 3.7 启动服务及调试 - Process & DEBUG
+## 3.8 Mock数据 - Mock
 
-### 3.7.1 开发环境
+在koa-grace模块的开发环境中你可以很轻易地使用MOCK数据。
+
+依旧以blog模块为例，首先在`main.js`配置文件中添加proxy配置：
+```
+  // controller中请求各类数据前缀和域名的键值对
+  api: {
+		 // ...
+    blog: 'http://${ip}:${port}/__MOCK__/blog/'
+		 // ...
+  },
+```
+
+然后，在blog模块中添加`mock`文件夹，然后添加`test.json`:
+
+**文件结构：**
+```
+.
+├── controller
+├── deploy
+├── mock
+├── model
+|          └── test.json
+├── static
+└── views
+```
+**文件内容（就是你想要的请求返回内容）：**
+```
+{
+	code:0
+}
+```
+
+然后，你可以打开：http://${ip}:${port}/__MOCK__/blog/test 验证是否已经返回了test.json里的数据。
+
+最后在你的controller业务代码中就可以通过proxy方法获取mock数据了：
+```
+this.proxy({
+	test:'blog:test'
+})
+```
+
+**注意：**
+
+* 如果你的mock文件路径是/mock/test/sub_test.json 那么proxy路径则是：test/sub_test;
+* 强烈建议将mock文件统一为真正的后端请求路径，这样以实现真实路径的mock
+
+
+
+## 3.9 启动服务及调试 - Process & DEBUG
+
+### 3.9.1 开发环境
 
 在开发环境可以使用npm命令完成。
 
@@ -523,7 +681,7 @@ koa-grace引入[koa-mount](https://github.com/koajs/mount)  及  [koa-static](ht
   # DEBUG模式启动，默认为DEBUG=koa-grace*
   $ npm DEBUG=* run dev 
 
-### 3.7.2 生产环境
+### 3.9.2 生产环境
 
 在生产环境推荐使用 [pm2](https://github.com/Unitech/pm2) 进行进程管理：
 
