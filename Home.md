@@ -28,4 +28,4 @@ koa是一个典型的基于上下文（context）的Web server框架，如下图
 
 ![restful.png](https://raw.githubusercontent.com/xiongwilee/demo/master/photo/1_restful.png)
 
-* [查看详细使用文档](https://github.com/xiongwilee/koa-grace/wiki/koa-grace)
+接下来你可以[查看详细使用文档](https://github.com/xiongwilee/koa-grace/wiki/koa-grace)
