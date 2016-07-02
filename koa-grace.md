@@ -231,7 +231,7 @@ exports.list.__regular__ = null;
 您可以新建一个`app/blog/controller/hello.js`文件
 
 ```javascript
-exports.koagrace = funtion* (){
+exports.koagrace = function* (){
   this.body = 'hello koa-grace！';
 }
 ```
