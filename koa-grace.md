@@ -57,7 +57,7 @@
 
 # 1. 简介
 
-koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs多站点MVC框架。
+koa-grace是基于[koa 1.x](https://github.com/koajs/koa)的新一代Nodejs前后端分离框架。
 
 ## 1.1 特征
 
