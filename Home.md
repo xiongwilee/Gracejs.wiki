@@ -12,11 +12,11 @@ koa是一个典型的基于上下文（context）的Web server框架，如下图
 
 <img src="https://raw.githubusercontent.com/xiongwilee/demo/master/photo/koa.png" alt="中间件处理流程" width="400px" title="中间件处理流程" style="max-width:100%;">
 
-[koa-grace](https://github.com/xiongwilee/koa-grace) 则是基于koa的实现的一套MVC框架。
+[koa-grace](https://github.com/xiongwilee/koa-grace) 则是基于koa的实现的一套前后端分离MVC框架。
 
 ## koa-grace业务模型
 
-如上文提到，koa-grace是一个MVC框架，组织结构如下图：
+如上文提到，koa-grace是一个前后端分离MVC框架，组织结构如下图：
 
 ![mvc.png](https://raw.githubusercontent.com/xiongwilee/demo/master/photo/0_mvc.png)
 
