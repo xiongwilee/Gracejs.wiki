@@ -4,11 +4,7 @@
 
 ## koa简介
 
-[koa](https://github.com/koajs/koa) 是由 Express 原班人马打造。
-
-使用 koa 编写 web 应用，通过组合不同的 generator，可以免除重复繁琐的回调函数嵌套，并极大地提升常用错误处理效率。Koa 不在内核方法中绑定任何中间件，它仅仅提供了一个轻量优雅的函数库，使得编写 Web 应用变得得心应手。
-
-koa是一个典型的基于上下文（context）的Web server框架，如下图：
+[koa](https://github.com/koajs/koa) 是由 Express 原班人马打造的基于上下文（context）的Web server框架，如下图：
 
 <img src="https://raw.githubusercontent.com/xiongwilee/demo/master/photo/koa.png" alt="中间件处理流程" width="400px" title="中间件处理流程" style="max-width:100%;">
 
